@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order {{ cake.name }}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; background: #fffaf7; }
+        form { background: white; padding: 25px; border-radius: 10px; border: 1px solid #eee; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        button { margin-top: 18px; width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>កុម្ម៉ង់នំ៖ {{ cake.name }} (${{ cake.price }})</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>ឈ្មោះអតិថិជន (Customer Name):</label>
+        <input type="text" name="customer_name" required>
+
+        <label>លេខទូរស័ព្ទ (Phone):</label>
+        <input type="text" name="phone" required>
+
+        <label>ចំនួន (Quantity):</label>
+        <input type="number" name="quantity" value="1" min="1" required>
+
+        <button type="submit">បញ្ជាក់ការកុម្ម៉ង់ (Confirm Order)</button>
+    </form>
+    <p><a href="{% url 'cake_list' %}">← ត្រឡប់ទៅមើលនំវិញ</a></p>
+</body>
+</html>

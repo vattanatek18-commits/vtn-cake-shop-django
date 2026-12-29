@@ -1,1 +1,1 @@
-web: gunicorn bakery_project.wsgi:application --log-file-
+web: gunicorn bakery_project.wsgi:application --log-file -

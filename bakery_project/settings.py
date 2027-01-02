@@ -20,11 +20,14 @@ SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-0pwyf11o1kljjwo-mya$q=@4vzea)87up&pgh_#$v)ma0a*b&$',)
 
-DEBUG = os.environ.get('DEBUG', 'True').lower() == 'True'
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for host in os.environ.get(
+        'ALLOWED_HOSTS',
+        'vtn-cake-shop-django-bzxz.vercel.app,vtn-cake-shop-django-yv1j.vercel.app,.vercel.app,127.0.0.1,localhost',
+    ).split(',')
     if host.strip()
 ]
 
@@ -48,9 +51,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-0pwyf11o1kljjwo-mya$q=@4vzea)87up&pgh_#$v)ma0a*b&$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "vtn-cake-shop-django-yv1j.vercel.app",
+    ".vercel.app",
+    "localhost",
+    "127.0.0.1",
+]
+
 
 
 # Application definition

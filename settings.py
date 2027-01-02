@@ -35,7 +35,7 @@ ALLOWED_HOSTS = [
     for h in os.environ.get(
         "ALLOWED_HOSTS",
         "vtn-cake-shop-django.onrender.com,localhost,127.0.0.1",
-    ).split(",")
+    ).split(",") 
     if h.strip()
 ]
 for host in (
